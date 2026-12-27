@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ateities signalų radaras</title>
+<meta name="claude:search" content="Interactive future signals radar for executives. Choose a sector or function, get the signals that matter most, then create four scenarios for 2029, 2031 or 2036, with opportunities, threats and strategic questions. English and Lithuanian.">
+<meta name="description" content="An interactive radar of signals of change in society, technology, the economy, the environment and politics. Every signal has its source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FAF7F1;--sea:#F4F0E8;--ink:#0F2036;--mute:#4E5562;--brown:#7D5E30;--gold:#C9A66B;--mag:#0F2036;--line:#D8D1C3;--card:#FFFDF8;--pink:#EFE8DA}
+body{visibility:hidden}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:18ch}
+h2{font-size:clamp(26px,3vw,38px);margin-bottom:12px}
+h3{font-size:20px;line-height:1.2}
+a{color:var(--brown)}
+.top{background:var(--sea)}
+.kick{color:var(--brown);font-weight:600;margin:0 0 10px}
+.lead{max-width:62ch;font-size:17px;margin:16px 0 0}
+.hero{display:grid;gap:24px 40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.hero .intro{grid-column:1/-1}}
+.pf{margin-top:24px;background:var(--card);border-radius:2px;padding:clamp(18px,2.4vw,28px);display:grid;gap:18px 20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.pf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pf .full{grid-column:1/-1}}
+.pf h2{font-size:clamp(21px,2vw,25px);margin:0}
+.pf .hint{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.pf .opt{font-weight:400;color:var(--mute)}
+.pf .go{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.pf .go .pmsg{flex:1 1 280px}
+.pf .other{margin-top:8px}
+.yrs{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));max-width:620px;margin:18px 0 0;border:0;padding:0}
+.yrs button{min-height:64px;border-radius:2px;border:1px solid var(--line);background:var(--card);padding:8px 10px;font-weight:600;font-size:20px;line-height:1.2}
+.yrs button small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.yrs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.yrs button[aria-pressed=true] small{color:inherit}
+.yrs button:hover:not(:disabled),.yrs button:focus-visible{border-color:var(--mag);outline:none}
+.yrs button:disabled{cursor:default}.yrs button:disabled:not([aria-pressed=true]){opacity:.5}
+#sprog{margin-top:20px}
+.scs{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:28px}
+@media(min-width:900px){.scs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sc{background:var(--card);border-radius:2px;padding:clamp(18px,2.2vw,26px);display:flex;flex-direction:column;gap:12px}
+.sc p,.sc h3,.sc ul{margin:0}.sc h3{font-size:clamp(20px,2vw,24px)}
+.sc .ty b{color:var(--mag);font-size:17px}.sc .ty{color:var(--mute);font-size:15px}
+.sc .es{font-weight:600}.sc h4,.og h4{font-size:14px;margin:4px 0;color:var(--brown)}
+.sc ul{padding-left:18px}
+.sc details{margin-top:auto;padding-top:6px}.sc summary{cursor:pointer;font-weight:600;font-size:15px;min-height:32px}
+.sc details .chips{margin-top:8px}
+.og{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:36px}
+@media(min-width:900px){.og{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.og ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.og li{background:var(--card);border-radius:2px;padding:16px}
+.og li b{display:block;font-size:17px;line-height:1.3}.og li p{margin:6px 0 0;font-size:15px}
+.og .in{font-size:14px;color:var(--mute)}
+.tree{display:grid;gap:14px 28px;grid-template-columns:minmax(0,1fr);margin:18px 0 26px}
+@media(min-width:760px){.tree{grid-template-columns:260px minmax(0,1fr)}}
+.tree .tm{display:flex;flex-direction:column;gap:6px}
+@media(max-width:759px){.tree .tm{flex-direction:row;flex-wrap:wrap}}
+.tree .tm button{min-height:44px;text-align:left;border:1px solid var(--line);background:transparent;border-radius:2px;padding:8px 14px;font-weight:600}
+.tree .tm button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tree .qs{display:flex;flex-direction:column;gap:10px;border-left:2px dashed var(--brown);padding-left:18px;align-self:start}
+.tree .qs button{min-height:48px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:2px;padding:12px 16px}
+.tree button:hover,.tree button:focus-visible{border-color:var(--mag);outline:none}
+.prog{display:flex;align-items:center;gap:14px;flex:1 1 280px}
+.prog svg{width:68px;height:68px;flex:none}
+.prog .trk{fill:none;stroke:var(--line);stroke-width:5}
+.prog .arc{fill:none;stroke:var(--mag);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .5s linear}
+.prog .orb{fill:var(--brown);transform-origin:34px 34px;animation:spin 1.6s linear infinite}
+.prog text{font:800 15px 'DM Sans',system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.prog b{display:block}.prog span{color:var(--mute);font-size:15px}
+.wait{display:inline-flex;align-items:center;gap:10px;color:var(--mute)}
+.wait::before{content:"";width:18px;height:18px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--mag);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.prog .orb,.wait::before{animation-duration:6s}}
+select{width:100%;font:16px/1.4 'DM Sans',system-ui,sans-serif;padding:11px 40px 11px 12px;border-radius:2px;border:1px solid var(--line);color:var(--ink);min-height:48px;appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%237D5E30' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
+select:focus{outline:2px solid var(--mag);outline-offset:1px}
+.pf [aria-invalid=true]{border-color:var(--mag)}
+.pf label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+input[type=text],textarea{width:100%;font:16px/1.4 'DM Sans',system-ui,sans-serif;padding:11px 12px;border-radius:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--mag);outline-offset:1px}
+.pmsg{margin:0;font-size:15px;color:var(--mute)}
+#radar{width:100%;display:block;aspect-ratio:1}
+#radar text{font-family:'DM Sans',system-ui,sans-serif}
+.dot{cursor:pointer}
+.dot:focus{outline:none}.dot:focus-visible circle.hit{stroke:var(--mag);stroke-width:3}
+.key{font-size:14px;color:var(--mute);margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:50%;display:inline-block}
+.card{background:var(--card);border-radius:2px;padding:24px;align-self:start}
+.meta{font-size:14px;color:var(--mute);margin:0 0 8px}
+.card h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:14px}
+.card h4{font-size:14px;margin:16px 0 4px;color:var(--brown)}
+.card h4.you{color:var(--mag)}
+.card p{margin:0}
+.src{font-size:14px;margin-top:14px}
+.src ul{list-style:none;margin:4px 0 0;padding:0}
+.src li{margin:0 0 8px;overflow-wrap:anywhere}
+.src .srcm{display:block;color:var(--mute)}
+.warn{font-size:14px;color:var(--mute);margin-top:10px!important;font-style:italic}
+.new{display:inline-block;font-size:13px;font-weight:600;color:var(--mag);border:1px solid var(--mag);border-radius:2px;padding:0 8px;margin-left:6px;vertical-align:2px}
+nav.scroll{display:flex;gap:8px;white-space:nowrap;padding-block:14px;border-bottom:1px solid var(--line)}
+nav button{padding:10px 14px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:600;flex:none}
+nav button[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+nav button:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+nav a{padding:10px 14px;border-radius:2px;text-decoration:none;color:var(--ink);background:var(--sea);font-weight:600}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));margin-top:24px}
+.fut{margin:14px 0;padding:0;list-style:none;border-left:2px dashed var(--brown)}
+.fut li{padding:4px 0 8px 14px}
+.fut b{color:var(--brown);margin-right:6px}
+.ask{background:var(--sea);border-radius:2px;padding:12px 14px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:2px;padding:6px 12px;font-size:14px;min-height:36px;text-align:left}
+.lang{display:inline-flex;gap:4px;margin-bottom:14px}
+.lang button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;font:600 14px 'DM Sans',system-ui,sans-serif;min-width:48px;min-height:40px;padding:6px 14px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:hover,.chip:focus-visible{border-color:var(--mag);outline:none}
+.btn{min-height:48px;padding:10px 20px;border-radius:2px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.flab{margin:16px 0 0;font-weight:600;font-size:14px;color:var(--mute)}
+.filt button:disabled{opacity:.45;cursor:default}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.filt button{min-height:44px;padding:8px 16px;border-radius:2px;border:1px solid var(--line);background:transparent;font-size:15px}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filt button:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:14px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td button{background:none;border:0;padding:0;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+td button:hover{text-decoration-color:var(--mag)}
+.st3{color:var(--mag);font-weight:600}.st2{color:var(--brown);font-weight:600}
+#mano{background:var(--pink)}
+.mine-list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));margin-top:20px}
+.hz{grid-column:1/-1;font-size:20px;margin:14px 0 0;padding-bottom:6px;border-bottom:2px solid var(--ink)}.hz:first-child{margin-top:0}.hz span{color:var(--mute);font-weight:600}
+.mi{background:var(--card);border-radius:2px;padding:16px;border-left:4px solid var(--mag)}
+.mi.s2{border-left-color:var(--brown)}.mi.s1{border-left-color:var(--line)}
+.mi button{background:none;border:0;padding:0;font-weight:600;font-size:17px;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.mi p{margin:6px 0 0;font-size:15px}
+.chat{max-width:860px;display:grid;gap:14px;margin:20px 0}
+.msg{padding:14px 16px;border-radius:2px;max-width:92%}
+.msg.user{background:var(--sea);justify-self:end}
+.msg.assistant{background:var(--card);border:1px solid var(--line)}
+.msg p{margin:0 0 10px}.msg p:last-child{margin:0}
+.msg .ref{border:1px solid var(--mag);color:var(--mag);background:transparent;border-radius:2px;padding:0 8px;font-size:13px;font-weight:600;margin:0 2px}
+.msg .srcs{font-size:14px;margin-top:10px;color:var(--mute)}
+.cf{max-width:860px;display:grid;gap:10px}
+.cf textarea{min-height:84px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tog{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
+.tog input{width:20px;height:20px;accent-color:var(--mag)}
+.note{font-size:14px;color:var(--mute);max-width:860px;margin:8px 0 0}
+.gaps{display:grid;gap:16px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.gaps p{margin:6px 0 0}
+.wl{columns:2 300px;gap:32px;padding-left:20px;font-size:15px}
+.wl li{break-inside:avoid;margin-bottom:6px}
+.foot{background:var(--ink);color:var(--bg)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+#err{display:none;background:var(--card);border-radius:2px;padding:20px;margin-top:20px}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.msg{max-width:100%}}
+.pf,.card,.sc,.og li,.mi{border:1px solid var(--line)}.mi{border-left:4px solid var(--ink)}
+.tree .qs p{margin:0;border-top:1px solid var(--line);padding:14px 0;font-size:18px;line-height:1.45}.tree .qs{border-left:0;padding-left:0;gap:0}.tree .qs p:first-child{border-top:0;padding-top:4px}
+#qbox{margin-top:44px}.cta{background:#0F2036;color:#F4F0E8}.cta .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:center}
+.cta p{margin:10px 0 0;max-width:56ch;color:rgba(244,240,232,.88)}.cta a{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;background:#C9A66B;color:#0B1624;text-decoration:none;border-radius:2px}.cta h2{margin:0}
+.info{background:#F4F0E8}.info .gaps{margin-top:20px}.info b{font-weight:700}.info .gaps p{margin:0}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<script>if(parent!==window&&new URLSearchParams(location.search).has("embed")){const P=(o)=>parent.postMessage(o,"*"),tell=()=>P({type:"fl-radar-height",height:Math.ceil(document.body.getBoundingClientRect().height)});
+new ResizeObserver(tell).observe(document.body);addEventListener("resize",tell);for(const s of[500,1500,4000])setTimeout(tell,s);
+addEventListener("message",e=>{if(e.source===parent&&e.data?.type==="fl-radar-ping")tell()});
+const go=e=>{tell();P({type:"fl-radar-scroll",top:Math.round(e.getBoundingClientRect().top+scrollY)})};
+Element.prototype.scrollIntoView=function(){go(this)};
+addEventListener("click",e=>{const a=e.target.closest?.('a[href^="#"]'),x=a&&document.getElementById(a.hash.slice(1));if(x){e.preventDefault();go(x)}})}</script>
+
+<header class="band top">
+<div class="wrap hero">
+  <div class="intro">
+    <div class="lang" id="lang" role="group" aria-label="Kalba / Language"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="lt" lang="lt" aria-label="Lietuvių kalba">LT</button></div>
+    <p class="kick" id="kick">Ateities signalų radaras · STEEP</p>
+    <h1>Kas keis jūsų verslą per 3, 5 ir 10 metų?</h1>
+    <p class="lead" id="lead">Agentas atrinks pokyčių signalus, kurie jus paveiks labiausiai.</p>
+    <form class="pf" id="pf" novalidate>
+      <div class="full"><h2>Pasakykite, kur dirbate</h2><p class="hint" id="pfh">Užtenka pasirinkti sektorių arba funkciją. Pasirinkus abu, signalai bus tikslesni.</p></div>
+      <div><label for="sek">Sektorius</label><select id="sek" aria-describedby="pfh"></select><input class="other" type="text" id="sekx" aria-label="Įrašykite savo sektorių" placeholder="Įrašykite savo sektorių" autocomplete="off" hidden></div>
+      <div><label for="fun">Funkcija</label><select id="fun" aria-describedby="pfh"></select><input class="other" type="text" id="funx" aria-label="Įrašykite savo funkciją" placeholder="Įrašykite savo funkciją" autocomplete="off" hidden></div>
+      <div class="full go"><button class="btn" type="submit" id="pgo">Rodyti mano signalus</button><p class="pmsg" id="pmsg" aria-live="polite">Gausite 16–20 jums svarbiausių signalų ir paaiškinimą, kodėl jie svarbūs.</p>
+        <div class="prog" id="prog" hidden></div></div>
+    </form>
+    <div id="err"><b>Nepavyko įkelti signalų bibliotekos.</b> Pabandykite atnaujinti puslapį.</div>
+  </div>
+  <div>
+    <svg id="radar" role="img" aria-label="Signalų radaras: penkios STEEP sritys ir keturi laiko horizontai"></svg>
+    <p class="key"><span>kuo arčiau centro, tuo anksčiau pokytis pasieks jus</span><span><i class="sw" style="background:var(--mag)"></i>stiprus signalas</span><span><i class="sw" style="background:var(--gold)"></i>ryškėjantis</span><span><i class="sw" style="border:2px solid var(--ink)"></i>silpnas, keistas</span><span id="keyme" hidden>rodomi tik jums atrinkti signalai</span><span>paspauskite srities pavadinimą, kad pamatytumėte, ką ji apima</span></p>
+  </div>
+  <aside id="card" class="card" aria-live="polite"></aside>
+</div>
+</header>
+
+<div hidden>
+<nav class="scroll wrap" aria-label="Skyriai">
+  <a href="#mano" id="navme" hidden>Mano signalai</a><a href="#scenarijai" id="navsc" hidden>Scenarijai</a><button type="button" data-open="signalai" aria-expanded="false" aria-controls="signalai">Visi signalai</button><button type="button" data-open="saltiniai" aria-expanded="false" aria-controls="saltiniai">Šaltiniai</button><a href="#apie">Apie radarą</a>
+</nav>
+</div>
+
+<section class="band" id="mano" hidden>
+<div class="wrap">
+  <p class="kick" id="mfor"></p>
+  <h2>Jūsų signalai</h2>
+  <p class="lead" id="msum" style="margin-top:0"></p>
+  <div class="mine-list" id="mlist"></div>
+  <div class="row" style="margin-top:20px"><a class="btn" href="#scenarijai" style="text-decoration:none;display:inline-flex;align-items:center">Toliau: ateities scenarijai</a><button class="btn ghost" type="button" id="mreset">Rodyti bendrą radarą</button></div>
+</div>
+</section>
+
+<section class="band top" id="scenarijai" hidden>
+<div class="wrap">
+  <p class="kick" id="sfor"></p>
+  <h2>Keturios jūsų ateitys</h2>
+  <p class="lead" style="margin-top:0">Pasirinkite laikotarpį, ir iš jūsų signalų sukursime keturis scenarijus. Tai ne prognozės, o skirtingos ateitys, kurioms verta pasiruošti.</p>
+  <div class="yrs" id="yrs" role="group" aria-label="Laikotarpis"></div>
+  <div class="prog" id="sprog" hidden></div>
+  <p class="pmsg" id="smsg" aria-live="polite" style="margin-top:14px;color:var(--ink);font-weight:600"></p>
+  <div class="scs" id="scs"></div>
+  <div class="og" id="og" hidden></div>
+  <div id="qbox" hidden><h2 id="ah">Strateginiai klausimai</h2><p class="lead" id="alead" style="margin-top:0"></p><div class="tree" id="tree"></div></div>
+</div>
+</section>
+
+
+
+<section class="band" id="signalai" hidden>
+<div class="wrap">
+  <div class="row" style="justify-content:space-between;margin-bottom:16px"><h2 style="margin:0" id="sigh">Visi signalai</h2><button class="btn ghost" type="button" data-close="signalai">Slėpti</button></div>
+  <p class="flab">Sritis</p>
+  <div class="filt" id="filt" role="group" aria-label="Filtruoti pagal sritį"></div>
+  <p class="flab">Signalo tipas</p>
+  <div class="filt" id="kfilt" role="group" aria-label="Filtruoti pagal signalo tipą"></div>
+  <p class="flab">Regionas</p>
+  <div class="filt" id="rfilt" role="group" aria-label="Filtruoti pagal regioną"></div>
+  <p class="note" id="lcount" aria-live="polite" style="margin:0 0 12px"></p>
+  <div class="scroll"><table class="stack" id="list">
+    <thead><tr><th>Signalas</th><th>Sritis</th><th>Regionas</th><th>Horizontas</th><th>Stiprumas</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</div>
+</section>
+
+<section class="band" id="saltiniai" style="background:var(--sea)" hidden>
+<div class="wrap">
+  <div class="row" style="justify-content:space-between;margin-bottom:16px"><h2 style="margin:0">Šaltiniai</h2><button class="btn ghost" type="button" data-close="saltiniai">Slėpti</button></div>
+  <h3 style="margin:20px 0 12px" id="rh">Ataskaitos</h3>
+  <div class="scroll"><table class="stack" id="rep">
+    <thead><tr><th>Ataskaita</th><th>Leidėjas</th><th>Data</th><th>Imtis</th><th>Signalai</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <h3 style="margin:28px 0 12px" id="wh">Interneto šaltiniai</h3>
+  <ul class="wl" id="web-list"></ul>
+</div>
+</section>
+
+<section class="band cta"><div class="wrap"><div><h2>Kurie iš šių signalų turėtų pakeisti jūsų sprendimus?</h2><p>Per 15 minučių aptarsime, ką jie reiškia jūsų įmonei ir ką verta nuspręsti pirmiausia.</p></div><a href="https://calendly.com/justina-klyviene/15min" target="_blank" rel="noopener">Susitarti dėl 15 min. pokalbio →</a></div></section>
+<section class="band info" id="apie"><div class="wrap"><h2>Ką verta žinoti apie radarą</h2><div class="gaps"><div><b>Kiekvienas signalas turi šaltinį</b><p>Signalas – laikraščio, žurnalo ar tyrimo įžvalga, rodanti, kad pasaulis keičiasi. Jei originalo atverti nepavyko, tai nurodome.</p></div><div><b>Ne po lygiai</b><p>Daugiausia signalų iš Šiaurės Amerikos, Europos ir Azijos. Įvertinkite, kas tinka jūsų rinkai.</p></div><div><b>Šaltinių šališkumas</b><p>Dalis šaltinių parduoda produktus, apie kuriuos rašo. Tai nurodome signalo pastaboje.</p></div><div><b>Vertinimai, ne prognozės</b><p>Horizontas ir stiprumas – mūsų vertinimai diskusijai, o ne patarimai.</p></div></div></div></section>
+<div hidden><div class="chat" id="chat" aria-live="polite"></div>
+  <div class="chips" id="starters" style="margin-bottom:14px"></div>
+  <form class="cf" id="cf">
+    <label for="cq" id="cql" style="font-weight:600">Jūsų klausimas</label>
+    <textarea id="cq" placeholder="pvz., Kurie trys pokyčiai labiausiai paveiks mano įmonę?"></textarea>
+    <div class="row">
+      <button class="btn" type="submit" id="send">Siųsti</button>
+      <button class="btn ghost" type="button" id="stop" hidden>Sustabdyti</button>
+      <button class="btn ghost" type="button" id="clear">Pradėti iš naujo</button>
+      <label class="tog" id="webl" hidden><input type="checkbox" id="web"> Ieškoti ir naujų šaltinių internete</label>
+    </div>
+  </form><p id="nochat"></p><input type="hidden" id="inf"><span id="cql2"></span></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* ---------- kalba ---------- */
+/* LT tekstas yra raktas: ko žodyne nėra, tas rodomas lietuviškai. */
+const EN={"Kiekvienas signalas turi šaltinį": "Every signal has a source", "Ne po lygiai": "Not in equal numbers", "Šaltinių šališkumas": "Source bias", "Vertinimai, ne prognozės": "Estimates, not forecasts", "Signalas – laikraščio, žurnalo ar tyrimo įžvalga, rodanti, kad pasaulis keičiasi. Jei originalo atverti nepavyko, tai nurodome.": "A signal is an insight from a newspaper, journal or study that shows the world is changing. Where we could not open the original, we say so.", "Daugiausia signalų iš Šiaurės Amerikos, Europos ir Azijos. Įvertinkite, kas tinka jūsų rinkai.": "Most signals come from North America, Europe and Asia. Consider whether each one fits your market.", "Dalis šaltinių parduoda produktus, apie kuriuos rašo. Tai nurodome signalo pastaboje.": "Some sources sell the products they write about. We mark this in the signal's note.", "Horizontas ir stiprumas – mūsų vertinimai diskusijai, o ne patarimai.": "Horizon and strength are our estimates, meant for discussion. They are not advice.", "Kurie iš šių signalų turėtų pakeisti jūsų sprendimus?": "Which of these signals should change your decisions?", "Per 15 minučių aptarsime, ką jie reiškia jūsų įmonei ir ką verta nuspręsti pirmiausia.": "In 15 minutes we can look at what they mean for your company and what to decide first.", "Susitarti dėl 15 min. pokalbio →": "Book a 15-minute call →","Ateities signalų radaras · STEEP":"Future Signals Radar · STEEP","Kas keis jūsų verslą per 3, 5 ir 10 metų?":"What will change your business in 3, 5 and 10 years?","Agentas atrinks pokyčių signalus, kurie jus paveiks labiausiai.":"The agent will pick the signals of change that will affect you most.","Pasakykite, kur dirbate":"Tell us where you work","Užtenka pasirinkti sektorių arba funkciją. Pasirinkus abu, signalai bus tikslesni.":"Choose a sector or a function. Choose both for a better match.","Sektorius":"Sector","Funkcija":"Function","Įrašykite savo sektorių":"Type your sector","Įrašykite savo funkciją":"Type your function","Apie įmonę":"About your company","(neprivaloma)":"(optional)","pvz., 300 darbuotojų, dirbame Baltijos šalyse, parduodame kitoms įmonėms":"e.g. 300 employees, operating in the Baltics, selling to other businesses","Nerašykite įmonės pavadinimo ir konfidencialios informacijos.":"Please leave out your company name and anything confidential.","Rodyti mano signalus":"Show my signals","Gausite 16–20 jums svarbiausių signalų ir paaiškinimą, kodėl jie svarbūs.":"You will see the 16–20 signals that matter most to you and why.","Nepavyko įkelti signalų bibliotekos.":"The signal library could not be loaded.","Pabandykite atnaujinti puslapį.":"Please try reloading the page.","Signalų radaras: penkios STEEP sritys ir keturi laiko horizontai":"Signals radar: five STEEP areas and four time horizons","kuo arčiau centro, tuo anksčiau pokytis pasieks jus":"the closer to the centre, the sooner the change will reach you","stiprus signalas":"strong signal","ryškėjantis":"emerging","silpnas, keistas":"weak or unusual","rodomi tik jums atrinkti signalai":"showing only the signals picked for you","paspauskite srities pavadinimą, kad pamatytumėte, ką ji apima":"select an area name to see what it covers","Skyriai":"Sections","Mano signalai":"My signals","Scenarijai":"Scenarios","Kalbėtis su agentu":"Talk to the agent","Visi signalai":"All signals","Šaltiniai":"Sources","Apie radarą":"About the radar","Jūsų signalai":"Your signals","Toliau: ateities scenarijai":"Next: future scenarios","Rodyti bendrą radarą":"Show the full radar","Keturios jūsų ateitys":"Your four futures","Pasirinkite laikotarpį, ir iš jūsų signalų sukursime keturis scenarijus. Tai ne prognozės, o skirtingos ateitys, kurioms verta pasiruošti.":"Choose a time frame, and we will turn your signals into four scenarios. These are not forecasts. They are different futures worth preparing for.","Laikotarpis":"Time frame","Kalbėkitės su radaro agentu":"Talk to the radar agent","Agentas remiasi radaro signalais ir nurodo jų šaltinius. Jis padeda suprasti, ką pokyčiai reiškia jūsų įmonei, įsivaizduoti 2029–2036 metus ir suformuluoti klausimus komandai ar valdybai.":"The agent uses the signals on the radar and names their sources. It helps you understand what the changes mean for your company and imagine the years 2029–2036. It also helps you prepare questions for your team or board.","Agentas veikia, kai šį puslapį atidarote prisijungę prie Claude. Radaras ir signalai matomi ir be to.":"The agent works when you open this page signed in to Claude. You can see the radar and the signals without it.","Jūsų klausimas":"Your question","pvz., Kurie trys pokyčiai labiausiai paveiks mano įmonę?":"e.g. Which three changes will affect my company most?","Siųsti":"Send","Sustabdyti":"Stop","Pradėti iš naujo":"Start again","Ieškoti ir naujų šaltinių internete":"Also search the web for new sources","Pokalbis vyksta jūsų Claude paskyroje ir naudoja jos limitą. Įjungus paiešką internete, jūsų klausimas gali būti perduotas paieškos sistemoms, todėl neįrašykite konfidencialios informacijos. Agento atsakymai padeda diskutuoti, bet nėra patarimas.":"The conversation uses your Claude account and its limit. If you turn on web search, your question may be sent to search engines, so do not include anything confidential. The agent's answers are meant for discussion. They are not advice.","Slėpti":"Hide","Sritis":"Area","Filtruoti pagal sritį":"Filter by area","Signalo tipas":"Type of signal","Filtruoti pagal signalo tipą":"Filter by type of signal","Regionas":"Region","Filtruoti pagal regioną":"Filter by region","Signalas":"Signal","Horizontas":"Horizon","Stiprumas":"Strength","Ataskaitos":"Reports","Ataskaita":"Report","Leidėjas":"Publisher","Data":"Date","Imtis":"Sample","Signalai":"Signals","Interneto šaltiniai":"Web sources","Ką verta žinoti apie radarą":"What to know about the radar","Signalai iš viso pasaulio, bet ne po lygiai":"Signals from all over the world, but not in equal numbers","Daugiausia jų iš Šiaurės Amerikos, Europos ir Azijos, mažiau – iš Baltijos šalių, Lotynų Amerikos, Afrikos, Okeanijos ir Artimųjų Rytų. Taikydami juos savo įmonei, įvertinkite, kas tinka mūsų rinkai.":"Most come from North America, Europe and Asia. There are fewer from the Baltic states, Latin America, Africa, Oceania and the Middle East. Before you apply a signal to your company, consider whether it fits your market.","Šaltinių šališkumas":"Source bias","Dalį ataskaitų išleido įmonės, kurios pačios parduoda DI įrankius. Tokie signalai pažymėti.":"Some reports come from companies that sell AI tools themselves. Those signals are marked.","Prielaidos, ne prognozės":"Assumptions, not forecasts","Horizontas ir stiprumas – tai vertinimai diskusijai. Scenarijai rodo, kas galėtų nutikti, o ne kas tikrai bus.":"Horizon and strength are our estimates, meant for discussion. Scenarios show what could happen, not what will happen.","Nuolat atnaujinama":"Updated regularly","Nauji signalai pažymėti žodžiu „nauja“. Signalu laikome laikraščio, žurnalo ar tyrimo įžvalgą, rodančią, kad pasaulis keičiasi.":"New signals are marked “new”. A signal is an insight from a newspaper, journal or study that shows the world is changing.","Silpnas":"Weak","Ryškėjantis":"Emerging","Stiprus":"Strong","Pasirinkite sektorių":"Choose a sector","Kitas sektorius (įrašysiu)":"Another sector (I will type it)","Visa įmonė":"The whole company","Kita funkcija (įrašysiu)":"Another function (I will type it)","nauja":"new","data nenurodyta":"no date given","Originalūs šaltiniai":"Original sources","Originalus šaltinis":"Original source","Taip pat apie tai rašo":"Also covered by","Apie tai rašo":"Covered by","Kodėl tai svarbu jums":"Why this matters to you","Kas vyksta":"What is happening","Kodėl tai svarbu":"Why it matters","Iš šios srities jums atrinktų signalų nėra.":"No signals were picked for you in this area.","Visi srities signalai":"All signals in this area","← Rodyti visas sritis":"← Show all areas","Visi":"All","Liko maždaug":"About","sek.":"seconds left","Dar truputį, baigiame…":"Nearly there…","Pasiektas užklausų limitas. Pabandykite po kelių minučių.":"You have reached the request limit. Please try again in a few minutes.","Agentas negavo leidimo naudotis Claude. Suteikite puslapiui leidimą ir pabandykite dar kartą.":"The agent was not allowed to use Claude. Please give the page permission and try again.","Nepavyko gauti atsakymo. Pabandykite dar kartą.":"No answer came back. Please try again.","Įrašykite savo sektorių.":"Please type your sector.","Įrašykite savo funkciją.":"Please type your function.","Pasirinkite sektorių arba funkciją.":"Please choose a sector or a function.","Agentas veikia, kai šį puslapį atidarote prisijungę prie Claude. Bendrąjį radarą matote ir be to.":"The agent works when you open this page signed in to Claude. You can see the full radar without it.","Atrenkame jūsų signalus":"Picking your signals","Jūsų signalai atrinkti. Radare matote tik juos.":"Your signals are ready. The radar now shows only those.","Agentas nerado tinkamų signalų. Pabandykite kitaip aprašyti savo įmonę.":"The agent found no matching signals. Try describing your company differently.","Dar renkame signalus…":"Still picking signals…","Verta stebėti":"Worth watching","Svarbu":"Important","Labai svarbu":"Very important","Rodomas bendrasis radaras. Galite pasirinkti kitą sektorių ar funkciją.":"Showing the full radar. You can choose another sector or function.","po 3 metų":"in 3 years","po 5 metų":"in 5 years","po 10 metų":"in 10 years","Scenarijus galima kurti, kai šį puslapį atidarote prisijungę prie Claude.":"You can create scenarios when you open this page signed in to Claude.","Kuriame keturis scenarijus":"Writing four scenarios","Ieškome bendrų galimybių ir grėsmių":"Looking for opportunities and threats across the scenarios","Agentas pateikė neišsamų atsakymą.":"The agent's answer was incomplete."," Dar kartą paspauskite metus, kad pabandytumėte iš naujo.":" Select the year again to retry.","Rašome…":"Writing…","Iš ko matytume, kad einame šia linkme":"Signs that this future is coming","Kokiais signalais remiasi":"Based on these signals","Matyti scenarijuose":"Seen in scenarios","Bendros galimybės":"Opportunities across the scenarios","Bendros grėsmės":"Threats across the scenarios","Strateginiai klausimai":"Strategic questions","Arba parašykite savo klausimą":"Or write your own question","Temos":"Topics","Šaltiniai iš interneto":"Web sources","Agentas galvoja…":"The agent is thinking…","(Atsakymas nutrūko. Paprašykite tęsti.)":"(The answer was cut off. Ask it to continue.)","(Sustabdyta.)":"(Stopped.)","Kas mano darbe pasikeis iki 2036 metų?":"What will change in my work by 2036?","Ko turėčiau paklausti savo valdybos?":"What should I ask my board?","Kuris pokytis man kelia didžiausią riziką?":"Which change is the biggest risk for me?","Kokius tris sprendimus verta priimti jau šiais metais?":"Which three decisions are worth making this year?","Kurie trys pokyčiai labiausiai paveiks mano sektorių ar funkciją?":"Which three changes will affect my sector or function most?","Kurie signalai prieštarauja vienas kitam?":"Which signals contradict each other?","Kokie nauji verslo modeliai atsiranda skirtinguose žemynuose?":"What new business models are appearing on different continents?","Tipas":"Type","Kodėl svarbu":"Why it matters","Kodėl svarbu jums":"Why this matters to you","Pastaba":"Note","Pridėta":"Added","Augimas":"Growth","Apribojimai":"Constraint","Griūtis":"Collapse","Transformacija":"Transformation","dabartinės kryptys tęsiasi ir greitėja":"today's trends continue and speed up","taisyklės, ištekliai ar vertybės nubrėžia ribas":"rules, resources or values limit what is possible","nustoja veikti tai, kuo visi rėmėsi":"something everyone relied on stops working","pasikeičia pats veiklos pagrindas":"the business itself starts to work in a new way"};
+let LANG="en";try{if(localStorage.getItem("flr-lang")==="lt")LANG="lt"}catch(e){}
+const en=()=>LANG==="en",t=s=>en()?EN[s]??s:s;
+const STAT=[];
+{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,k=n.nodeValue.trim();if(EN[k]&&!n.parentElement.closest("script,style"))STAT.push([n,null,n.nodeValue,k])}
+for(const e of document.querySelectorAll("[aria-label],[placeholder]"))for(const a of["aria-label","placeholder"]){const k=e.getAttribute(a);if(EN[k])STAT.push([e,a,k,k])}}
+const statics=()=>STAT.forEach(([n,a,v,k])=>{const x=v.replace(k,()=>t(k));a?n.setAttribute(a,x):n.nodeValue=x});
+const ST0=["","Silpnas","Ryškėjantis","Stiprus"];let ST=ST0;
+let SL=["Visuomenė","Technologijos","Ekonomika","Aplinka","Politika"];
+const RB=[0,.34,.6,.82,1];
+const ltDate=s=>{const[y,m,d]=String(s).split("-");if(!d)return s;return en()?`${+d} ${["January","February","March","April","May","June","July","August","September","October","November","December"][+m-1]} ${y}`:`${y} m. ${MONTHS[+m-1]} ${+d} d.`};
+const MONTHS=["sausio","vasario","kovo","balandžio","gegužės","birželio","liepos","rugpjūčio","rugsėjo","spalio","lapkričio","gruodžio"];
+let B,S,H,D,byId,src,AG="",sel="g1",filt=-1,reg="",typ=-1,pos={},sample=null,busy=null;
+let P=null,M=[];
+const hot=window.claude?.hot;
+const SEK_LT=["Draudimas","Bankininkystė ir finansai","Sveikatos priežiūra","Farmacija ir gyvybės mokslai","Gamyba","Logistika ir transportas","Mažmeninė prekyba","Energetika","Statyba ir nekilnojamasis turtas","Telekomunikacijos","IT ir programinė įranga","Žiniasklaida ir leidyba","Švietimas","Viešasis sektorius","Profesinės paslaugos ir konsultacijos","Maisto pramonė","Žemės ūkis"];
+const FUN_LT=["Personalo valdymas (HR)","Teisė","Pardavimai","Rinkodara","Finansai ir apskaita","Logistika ir tiekimo grandinė","Klientų aptarnavimas","IT","Gamyba ir operacijos","Pirkimai","Strategija","Rizikos valdymas ir atitiktis","Inovacijos ir produktų kūrimas","Komunikacija"];
+const SEK_EN=["Insurance","Banking and finance","Healthcare","Pharma and life sciences","Manufacturing","Logistics and transport","Retail","Energy","Construction and real estate","Telecommunications","IT and software","Media and publishing","Education","Public sector","Professional services and consulting","Food industry","Agriculture"],FUN_EN=["Human resources (HR)","Legal","Sales","Marketing","Finance and accounting","Logistics and supply chain","Customer service","IT","Manufacturing and operations","Procurement","Strategy","Risk and compliance","Innovation and product development","Communications"];
+let SEK=SEK_LT,FUN=FUN_LT;
+const OTHER="__kita";
+const fillSel=(id,first,list,other)=>{$(id).innerHTML=`<option value="">${first}</option>`+list.map(x=>`<option>${esc(x)}</option>`).join("")+`<option value="${OTHER}">${other}</option>`};
+const fillAll=()=>{SEK=en()?SEK_EN:SEK_LT;FUN=en()?FUN_EN:FUN_LT;fillSel("sek",t("Pasirinkite sektorių"),SEK,t("Kitas sektorius (įrašysiu)"));fillSel("fun",t("Visa įmonė"),FUN,t("Kita funkcija (įrašysiu)"))};fillAll();
+const val=k=>($(k).value===OTHER?$(k+"x").value:$(k).value).trim();
+const setVal=(k,v,list)=>{v=String(v||"");const own=v&&!list.includes(v);$(k).value=own?OTHER:v;$(k+"x").value=own?v:"";$(k+"x").hidden=!own};
+const form=()=>({sek:val("sek"),fun:val("fun"),inf:$("inf").value.trim()});
+/* anksčiau išsaugotas radaras turėjo vieną lauką „ind“ ir režimą */
+const old=o=>o&&!o.sek&&!o.fun&&o.ind?{...o,[o.mode==="funkcija"?"fun":"sek"]:o.ind}:o;
+const label=p=>[p.sek,p.fun].filter(Boolean).join(" · ");
+const who=p=>en()?`Sector: ${p.sek||"not given, any sector fits"}\nFunction: ${p.fun||"the whole company"}${p.inf?`\nAbout the company: ${p.inf}`:""}`:`Sektorius: ${p.sek||"nenurodytas, tinka bet kuris"}\nFunkcija: ${p.fun||"visa įmonė"}${p.inf?`\nApie įmonę: ${p.inf}`:""}`;
+const KEPT={};/* kitos kalbos atranka ir pokalbis */
+const state=()=>({form:form(),cq:$("cq").value,web:$("web").checked,P,M,sel,lang:LANG,kept:KEPT});
+const save=()=>{hot?.snapshot(state);try{localStorage.setItem("flr-me",JSON.stringify({P,M,form:form(),lang:LANG,kept:KEPT}))}catch(e){}};
+
+/* ---------- radaras ---------- */
+function layout(W,VD){
+  const R=W/2-4,c=W/2,P2={},g={};
+  VD.forEach(d=>{(g[d.s+"-"+d.h]??=[]).push(d)});
+  const pts=[];
+  Object.values(g).forEach(arr=>arr.forEach((d,k)=>{const n=arr.length;
+    const SEG=2*Math.PI/S.length,a0=d.s*SEG-Math.PI/2,a1=a0+SEG,pad=0.12;
+    const lo=d.h===3?.85:RB[d.h]+(d.h===0?.1:.04),hi=d.h===3?.85:RB[d.h+1]-.04;
+    const t=(k+1)/(n+1),a=a0+pad+(a1-a0-2*pad)*t,r=(lo+hi)/2+(n>2?((k%3)-1)*(hi-lo)*.3:0);
+    pts.push({d,a0:a0+pad*.6,a1:a1-pad*.6,lo,hi,x:c+R*r*Math.cos(a),y:c+R*r*Math.sin(a)})}));
+  const rad=d=>(W<500?4:5)+d.st*2,min=(p,q)=>rad(p.d)+rad(q.d)+4;
+  for(let it=0;it<80;it++){
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const p=pts[i],q=pts[j];let dx=q.x-p.x,dy=q.y-p.y,dd=Math.hypot(dx,dy)||.01,m=min(p,q);if(dd<m){const f=(m-dd)/2/dd;p.x-=dx*f;p.y-=dy*f;q.x+=dx*f;q.y+=dy*f}}
+    pts.forEach(p=>{let dx=p.x-c,dy=p.y-c,r=Math.hypot(dx,dy)/R,a=Math.atan2(dy,dx);while(a<p.a0-Math.PI)a+=2*Math.PI;while(a>p.a1+Math.PI)a-=2*Math.PI;a=Math.min(p.a1,Math.max(p.a0,a));r=Math.min(p.hi,Math.max(p.lo,r));p.x=c+R*r*Math.cos(a);p.y=c+R*r*Math.sin(a)});
+  }
+  pts.forEach(p=>P2[p.d.id]={x:p.x,y:p.y,r:rad(p.d)});return P2;
+}
+const mine=()=>P?.res?Object.fromEntries(P.res.signalai.map(s=>[s.id,s])):null;
+function draw(){
+  if(!D)return;
+  const svg=$("radar"),W=svg.clientWidth||400,c=W/2,R=W/2-4,my=mine(),VD=my?D.filter(d=>my[d.id]):D;pos=layout(W,VD);
+  let o=`<circle cx="${c}" cy="${c}" r="${R}" fill="var(--bg)"/>`;
+  RB.slice(1).forEach((b,i)=>{o+=`<circle cx="${c}" cy="${c}" r="${R*b}" fill="none" stroke="var(--brown)" stroke-width="${i===3?1.5:1}" stroke-dasharray="${i===3?"":"4 5"}" opacity=".7"/>`});
+  for(let s=0;s<S.length;s++){const a=s*2*Math.PI/S.length-Math.PI/2;o+=`<line x1="${c}" y1="${c}" x2="${c+R*Math.cos(a)}" y2="${c+R*Math.sin(a)}" stroke="var(--brown)" opacity=".45"/>`}
+  const fs=Math.max(12,Math.min(14,W/42));
+  SL.forEach((l,s)=>{const a=(s+.5)*2*Math.PI/S.length-Math.PI/2,rr=R*.92,co=Math.cos(a),side=co>.3?"end":co<-.3?"start":"middle",x=c+rr*co,y=c+rr*Math.sin(a)+fs*.35;o+=`<text class="lab" data-s="${s}" tabindex="0" role="button" aria-label="${t("Sritis")}: ${esc(S[s])}" style="cursor:pointer" text-decoration="${filt===s?"underline":"none"}" x="${x}" y="${y}" text-anchor="${side}" font-size="${fs}" font-weight="800" fill="var(--brown)">${esc(l)}</text>`});
+  H.forEach((h,i)=>{o+=`<text x="${c+5}" y="${c-R*RB[i+1]+fs+2}" font-size="${fs-1}" fill="var(--mute)">${esc(h)}</text>`});
+  VD.forEach(d=>{const p=pos[d.id],on=d.id===sel,dim=filt>=0&&d.s!==filt,fill=d.st===3?"var(--mag)":d.st===2?"var(--gold)":"var(--bg)";
+    o+=`<g class="dot" tabindex="0" role="button" data-id="${esc(d.id)}" aria-label="${esc(d.t)}" opacity="${dim?.18:1}">`+
+    (on?`<circle cx="${p.x}" cy="${p.y}" r="${p.r+6}" fill="none" stroke="var(--mag)" stroke-width="2.5"/>`:"")+
+    `<circle class="hit" cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${fill}" stroke="var(--ink)" stroke-width="${d.st===1?2:0}"/><circle cx="${p.x}" cy="${p.y}" r="${Math.max(p.r,12)}" fill="transparent"/><title>${esc(d.t)}</title></g>`});
+  svg.setAttribute("viewBox",`0 0 ${W} ${W}`);svg.innerHTML=o;
+  $("keyme").hidden=!my;
+}
+const isNew=d=>d.prideta===B.atnaujinta;
+const srcDate=s=>s.data?String(s.data).replace(/^(\d{4})-(\d\d).*$/,"$1-$2"):t("data nenurodyta");
+const srcItem=id=>{const s=src[id];if(!s)return `<li>${esc(id)}</li>`;const t=s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.pav)}</a>`:`<b>${esc(s.pav)}</b>`;return `<li>${t}<span class="srcm">${s.autoriai?esc(s.autoriai).replace(/\.+$/,"")+". ":""}${esc(s.leidejas)}, ${esc(srcDate(s))}</span></li>`};
+const srcBlock=d=>{const o=d.src.filter(i=>src[i]?.orig),a=d.src.filter(i=>!src[i]?.orig);return `<div class="src">${o.length?`<h4>${t(o.length>1?"Originalūs šaltiniai":"Originalus šaltinis")}</h4><ul>${o.map(srcItem).join("")}</ul>`:""}${a.length?`<h4>${t(o.length?"Taip pat apie tai rašo":"Apie tai rašo")}</h4><ul>${a.map(srcItem).join("")}</ul>`:""}</div>`};
+function card(){
+  const d=byId[sel];if(!d)return;const why=mine()?.[d.id];
+  $("card").innerHTML=`<p class="meta">${esc(S[d.s])} · ${esc(B.tipai?.[d.k]||"")} · ${esc(H[d.h])} · <span class="st${d.st}">${esc(ST[d.st])} ${en()?"signal":"signalas"}</span>${isNew(d)?`<span class="new">${t("nauja")}</span>`:""}</p><h3>${esc(d.t)}</h3>${why?`<h4 class="you">${t("Kodėl tai svarbu jums")}</h4><p>${esc(why.kodel)}</p>`:""}<h4>${t("Kas vyksta")}</h4><p>${esc(d.w)}</p><h4>${t("Kodėl tai svarbu")}</h4><p>${esc(d.so)}</p>${srcBlock(d)}${d.q?`<p class="warn">${esc(d.q)}</p>`:""}`;
+}
+function area(s){filt=s;list();draw();if(s<0){card();return}
+  const ds=D.filter(d=>d.s===s).sort((a,b)=>a.h-b.h||b.st-a.st),my=mine(),mineHere=my?ds.filter(d=>my[d.id]):[];
+  $("card").innerHTML=`<p class="meta">${t("Sritis")}</p><h3>${esc(S[s])}</h3><p>${esc(B.sritys_aprasai?.[s]||"")}</p>${my?`<h4 class="you">${en()?"Picked for you":"Jums atrinkti"}</h4><div class="chips">${mineHere.map(d=>`<button class="chip" type="button" data-id="${esc(d.id)}">${esc(d.t)}</button>`).join("")||`<span class="warn">${t("Iš šios srities jums atrinktų signalų nėra.")}</span>`}</div>`:""}<h4>${t("Visi srities signalai")}</h4><div class="chips">${ds.map(d=>`<button class="chip" type="button" data-id="${esc(d.id)}">${esc(d.t)}</button>`).join("")}</div><p style="margin-top:14px"><button class="chip" type="button" id="allareas">${t("← Rodyti visas sritis")}</button></p>`;
+}
+function pick(id,jump){if(!byId[id])return;sel=id;try{localStorage.setItem("flr-sel",id)}catch(e){}draw();card();save();if(jump)document.querySelector(".top").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+function list(){
+  $("filt").innerHTML=[[t("Visi"),-1],...S.map((s,i)=>[s,i])].map(([n,i])=>`<button type="button" data-f="${i}" aria-pressed="${filt===i}">${esc(n)}</button>`).join("");
+  const RG=B.regionai||[],rc=r=>D.filter(d=>(filt<0||d.s===filt)&&(d.r||[]).includes(r)).length;
+  $("rfilt").innerHTML=[[t("Visi"),""],...RG.map(r=>[r,r])].map(([n,v])=>{const c=v?rc(v):0;return `<button type="button" data-r="${esc(v)}" aria-pressed="${reg===v}"${v&&!c?" disabled":""}>${esc(n)}</button>`}).join("");
+  const TP=B.tipai||[];$("kfilt").innerHTML=[[t("Visi"),-1],...TP.map((t,i)=>[t,i])].map(([n,i])=>{const c=i<0?0:D.filter(d=>(filt<0||d.s===filt)&&d.k===i).length;return `<button type="button" data-k="${i}" aria-pressed="${typ===i}"${i>=0&&!c?" disabled":""}>${esc(n)}</button>`}).join("");
+  const rows=D.filter(d=>(filt<0||d.s===filt)&&(typ<0||d.k===typ)&&(!reg||(d.r||[]).includes(reg))).sort((a,b)=>a.h-b.h||b.st-a.st);
+  $("lcount").textContent=rows.length?"":en()?"No signals match. Try a wider filter.":"Tokių signalų nėra. Pasirinkite platesnį filtrą.";
+  document.querySelector("#list tbody").innerHTML=rows.map(d=>`<tr><td><button type="button" data-id="${esc(d.id)}">${esc(d.t)}</button>${isNew(d)?`<span class="new">${t("nauja")}</span>`:""}<span class="meta" style="display:block;margin:4px 0 0">${esc(B.tipai?.[d.k]||"")}</span></td><td>${esc(S[d.s])}</td><td>${esc((d.r||[]).join(", "))}</td><td>${esc(H[d.h])}</td><td class="st${d.st}">${esc(ST[d.st])}</td></tr>`).join("");
+}
+function sources(){
+  const use={};D.forEach(d=>d.src.forEach(r=>(use[r]??=[]).push(d)));
+  const rep=B.saltiniai.filter(s=>s.tipas==="ataskaita"&&use[s.id]),web=B.saltiniai.filter(s=>s.tipas!=="ataskaita");
+  $("rh").textContent=t("Ataskaitos");$("wh").textContent=t("Interneto šaltiniai");
+  document.querySelector("#rep tbody").innerHTML=rep.map(s=>`<tr><td>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.pav)}</b></a>`:`<b>${esc(s.pav)}</b>`}${s.pastaba?`<span class="warn" style="display:block;margin-top:4px">${esc(s.pastaba)}</span>`:""}</td><td>${esc(s.leidejas)}</td><td>${esc(s.data)}</td><td>${esc(s.imtis)}</td><td>${(use[s.id]||[]).map(d=>`<button type="button" data-id="${esc(d.id)}">${esc(d.t)}</button>`).join("<br>")}</td></tr>`).join("");
+  $("web-list").innerHTML=web.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.pav)}</a> – ${esc(s.leidejas)}, ${esc(srcDate(s))}</li>`).join("");
+}
+
+/* ---------- agento kontekstas ---------- */
+/* Agentui siunčiama tik tiek bibliotekos, kiek reikia konkrečiam darbui: trumpesnė užduotis – greitesnis atsakymas. */
+const full1=d=>`[${d.id}] ${d.t} | ${S[d.s]} | ${B.tipai?.[d.k]||""} | ${(d.r||[]).join(", ")} | ${H[d.h]} | ${ST[d.st]}\nKas vyksta: ${d.w}\nKodėl svarbu: ${d.so}\nŠaltiniai: ${d.src.map(r=>src[r]?`${src[r].leidejas}, „${src[r].pav}“${src[r].data?` (${src[r].data})`:""}${src[r].orig?" [originalas]":""}`:r).join("; ")}${d.q?"\nPastaba: "+d.q:""}`;
+const brief1=d=>`[${d.id}] ${d.t} | ${S[d.s]} | ${H[d.h]} | ${ST[d.st]}${d.sek?.length&&B.sektoriai?` | sektoriai: ${d.sek.map(i=>B.sektoriai[i]).join(", ")}`:""} | ${d.so}`;
+const mid1=d=>`[${d.id}] ${d.t} | ${S[d.s]} | ${(d.r||[]).join(", ")} | ${H[d.h]} | ${ST[d.st]}\n${d.w}\nŠaltiniai: ${d.src.map(r=>src[r]?src[r].leidejas:r).join("; ")}`;
+const title1=d=>`[${d.id}] ${d.t}`;
+function libText(){
+  const my=mine();
+  return `SIGNALŲ BIBLIOTEKA (atnaujinta ${B.atnaujinta})\n\n`+(my?`VADOVUI ATRINKTI SIGNALAI\n\n${D.filter(d=>my[d.id]).map(full1).join("\n\n")}\n\nKITI SIGNALAI (trumpai)\n\n${D.filter(d=>!my[d.id]).map(brief1).join("\n")}`:D.map(mid1).join("\n\n"));
+}
+const ctx=()=>P?`\n\nVADOVO KONTEKSTAS\n${who(P)}${P.res?"\nJam atrinkti signalai: "+P.res.signalai.map(s=>s.id).join(", "):""}${scTxt()}`:"";
+const cur=()=>P?.sc?.[P.yr];
+const scTxt=()=>{const c=cur();if(!c)return"";
+  return `\n\nVADOVUI SUKURTI SCENARIJAI (${P.yr} m.)\n`+c.scenarijai.map(x=>`${TY[x.tipas].t.toUpperCase()}: ${x.pavadinimas}. ${x.esme} ${x.pasakojimas} (signalai: ${x.signalai.join(", ")})`).join("\n\n")+(c.gresmes?`\n\nBENDROS GALIMYBĖS: ${c.galimybes.map(g=>`${g.t} – ${g.kodel}`).join(" | ")}\nBENDROS GRĖSMĖS: ${c.gresmes.map(g=>`${g.t} – ${g.kodel}`).join(" | ")}`:"")};
+const SECT=h=>{const i=AG.indexOf(h);if(i<0)return"";const j=AG.indexOf("\n## ",i+5);return AG.slice(i,j<0?undefined:j)};
+const RULES=()=>en()?"## Language\nWrite in clear, natural British English for senior executives. Put one idea in each sentence and keep most sentences under 20 words. Use at most two figures in a sentence. Write full sentences, not fragments such as “Gartner: 40%…”. Use verbs and concrete, everyday words. Many readers are not native speakers, so avoid idioms. No jargon, no buzzwords, no exclamation marks. Say AI, not DI. All text in your answer must be in English, even if some of the instructions are in Lithuanian.":SECT("## Kalba");
+const EDIT=()=>`Tu – patyręs lietuvių kalbos redaktorius, dirbantis verslo leidinyje. Tekstą parašė DI, remdamasis angliškais šaltiniais, todėl jame gali būti pažodinių vertimų. Pataisyk jį taip, kad skambėtų kaip parašytas lietuvio, niekada neskaičiusio angliško originalo.\n\nTaisyk: pažodinius vertimus ir angliškas metaforas, nenatūralią žodžių tvarką, daiktavardžių grandines, dviprasmius žodžius (pvz., „sprendimas“ vietoj „sistema“), nenatūralius klausimus, linksnius, skyrybą, kabutes.\nNekeisk: turinio, faktų, skaičių, pavadinimų, struktūros (pastraipų, sąrašų, **paryškinimų**) ir signalų žymenų laužtiniuose skliaustuose, pvz., [h4]. Nieko nepridėk ir neišmesk.\n\n${RULES()}`;
+const preamble=()=>`${AG}\n\n${libText()}${ctx()}${en()?"\n\n## LANGUAGE (overrides the language section above)\nThe reader uses the English version. Always answer in clear, natural British English, whatever language the question is in, unless the reader asks for another language. Put one idea in each sentence and keep most sentences under 20 words. Avoid idioms: many readers are not native speakers. Say AI, not DI.":""}`;
+
+/* ---------- greitas darbas su agentu ---------- */
+/* effort:"low" – agentas trumpiau galvoja prieš rašydamas; atsakymai paros laikotarpiu imami iš atminties. */
+const FAST=(signal,refresh)=>({modelTier:"default",effort:"low",signal,cache:{gcTime:864e5,...(refresh?{refresh:true}:{})}});
+/* Iš dar rašomo teksto išrenka jau užbaigtus JSON objektus. */
+function objs(t){
+  const out=[];let d=0,st=-1,q=false,e=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(e)e=false;else if(c==="\\")e=true;else if(c==='"')q=false;continue}
+    if(c==='"'&&d)q=true;else if(c==="{"){if(!d++)st=i}else if(c==="}"&&d&&!--d){try{const o=JSON.parse(t.slice(st,i+1));const w=Object.values(o).filter(v=>Array.isArray(v)&&v[0]&&typeof v[0]==="object").flat();out.push(...w,o)}catch(_){}}}
+  return out;
+}
+async function lines(s,prompt,opt,cb){
+  let n=0;const eat=t=>{const a=objs(t);for(;n<a.length;n++)cb(a[n])};
+  const r=await s(prompt,{...opt,onText:({text})=>eat(text)});eat(r.text);
+}
+const JLT=()=>en()?"Write each JSON object on its own line. No other text, no list brackets, no code fences.":JL;
+const JL="Kiekvieną JSON objektą rašyk atskiroje eilutėje. Jokio kito teksto, jokių sąrašo skliaustų ir kodo bloko ženklų.";
+
+/* ---------- asmeninis radaras ---------- */
+async function getSample(){if(sample)return sample;try{sample=await window.claude?.use?.("sample")}catch(e){sample=null}return sample}
+/* Likęs laikas – įvertis pagal ankstesnių atrankų trukmę šioje naršyklėje. */
+function Ring(id,key,def,max){
+  let iv=0,t0=0;const host=$(id);
+  const len=()=>{let v=0;try{v=+localStorage.getItem(key)}catch(e){}return v>=10&&v<=max?v:def};
+  return{
+    start(title){
+      clearInterval(iv);host.hidden=false;t0=Date.now();const T=len();
+      for(const[k,v]of Object.entries({role:"progressbar","aria-label":title,"aria-valuemin":0,"aria-valuemax":100}))host.setAttribute(k,v);
+      host.innerHTML=`<svg viewBox="0 0 68 68" aria-hidden="true"><circle class="trk" cx="34" cy="34" r="25"/><circle class="arc" cx="34" cy="34" r="25" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 34 34)"/><circle class="orb" cx="34" cy="3.5" r="3.5"/><text x="34" y="39.5"></text></svg><div><b>${esc(title)}</b><span></span></div>`;
+      const tick=()=>{const sec=(Date.now()-t0)/1000,p=Math.min(95,Math.round(100*sec/T)),l=Math.ceil((T-sec)/5)*5;
+        host.querySelector(".arc").setAttribute("stroke-dashoffset",100-p);host.querySelector("text").textContent=p+" %";host.setAttribute("aria-valuenow",p);
+        host.querySelector("span").textContent=p<95?`${t("Liko maždaug")} ${l} ${t("sek.")}`:t("Dar truputį, baigiame…")};
+      tick();iv=setInterval(tick,500)},
+    title(t){const b=host.querySelector("b");if(b)b.textContent=t;host.setAttribute("aria-label",t)},
+    stop(ok){clearInterval(iv);host.hidden=true;if(ok)try{localStorage.setItem(key,String(Math.round((len()+Math.min(max,Math.max(10,(Date.now()-t0)/1000)))/2)))}catch(e){}}
+  };
+}
+const ring=Ring("prog","flr-t2",25,180),sring=Ring("sprog","flr-ts2",50,300);
+function errText(e){return t(e?.code==="rate_limited"?"Pasiektas užklausų limitas. Pabandykite po kelių minučių.":e?.code==="not_granted"?"Agentas negavo leidimo naudotis Claude. Suteikite puslapiui leidimą ir pabandykite dar kartą.":"Nepavyko gauti atsakymo. Pabandykite dar kartą.")}
+$("pf").addEventListener("submit",async e=>{
+  e.preventDefault();if(busy||!D)return;
+  const f=form(),miss=k=>$(k).value===OTHER&&!val(k);
+  for(const k of["sek","fun","sekx","funx"])$(k).removeAttribute("aria-invalid");
+  const bad=miss("sek")?["sekx","Įrašykite savo sektorių."]:miss("fun")?["funx","Įrašykite savo funkciją."]:!f.sek&&!f.fun?["sek","Pasirinkite sektorių arba funkciją."]:null;
+  if(bad){$("pmsg").textContent=t(bad[1]);$(bad[0]).setAttribute("aria-invalid","true");$(bad[0]).focus();return}
+  const inn=f.sek?" šiame sektoriuje":"",acc=f.fun?"šią funkciją"+inn:"šį sektorių",dat=f.fun?"šiai funkcijai"+inn:"šiam sektoriui";
+  const s=await getSample();
+  if(!s){$("pmsg").textContent=t("Agentas veikia, kai šį puslapį atidarote prisijungę prie Claude. Bendrąjį radarą matote ir be to.");return}
+  if(busy)return;
+  const ac=busy=new AbortController();$("pgo").disabled=true;$("pmsg").hidden=true;ring.start(t("Atrenkame jūsų signalus"));
+  const what=f.fun?"this function"+(f.sek?" in this sector":""):"this sector";
+  const prompt=en()?`You help an executive pick signals of the future.\n\n${RULES()}\n\nSIGNALS (id | area | horizon | strength | sectors it concerns directly, if given | why it matters)\n${D.map(brief1).join("\n")}\n\nEXECUTIVE\n${who(f)}\n\nTASK\nPick the 16–20 signals that will change ${what} most${f.fun?" (its work, people, processes and decisions)":" and companies like this one"}.${f.inf?" Take into account what is said about the company.":""} Change does not come only from one's own field, so take at least three signals from each STEEP area (${S.join(", ")}). At least four signals must come from the more distant horizons (${H[2]} and ${H[3]}), and at least three must be weak. Do not pick several signals about the same change. No more than half may be about artificial intelligence, unless ${f.fun?"the function":"the sector"} is IT itself. If the effect is indirect, explain how it will reach ${what}. Be specific to ${what}.\n\nANSWER\n${JLT()}\nSignals first, most important at the top (keep the keys exactly as shown):\n{"id":"g1","svarba":3,"kodel":"one sentence, up to 25 words, on why this matters to ${what} in particular"}\nLast line:\n{"santrauka":"2 sentences: what matters most for ${what} and why","klausimas":"one question for the executive"}\nsvarba: 3 = very important, 2 = important, 1 = worth watching.`:`Tu padedi vadovui atrinkti ateities signalus.\n\n${RULES()}\n\nSIGNALAI (žymuo | sritis | horizontas | stiprumas | sektoriai, su kuriais tiesiogiai susijęs, jei nurodyta | kodėl svarbu)\n${D.map(brief1).join("\n")}\n\nVADOVAS\n${who(f)}\n\nUŽDUOTIS\nAtrink 16–20 signalų, kurie labiausiai pakeis ${acc}${f.fun?" (jos darbą, žmones, procesus ir sprendimus)":" ir tokias įmones"}.${f.inf?" Atsižvelk į tai, kas parašyta apie įmonę.":""} Pokyčiai ateina ne tik iš savos srities, todėl paimk bent po tris signalus iš kiekvienos STEEP srities (${S.join(", ")}). Bent keturi signalai turi būti iš tolimesnių horizontų (${H[2]} ir ${H[3]}), o bent trys – silpni. Nerink kelių signalų apie tą patį pokytį. Apie dirbtinį intelektą – ne daugiau kaip pusė, jei ${f.fun?"ši funkcija":"šis sektorius"} nėra pati IT. Jei poveikis netiesioginis, paaiškink, kaip jis pasieks ${acc}. Rašyk konkrečiai ${dat}, taisyklinga, gyva lietuvių kalba.\n\nATSAKYMAS\n${JL}\nPirmiausia signalai, svarbiausi pradžioje:\n{"id":"g1","svarba":3,"kodel":"1–2 trumpi, paprasti sakiniai, iš viso iki 28 žodžių: kodėl tai svarbu būtent ${dat}. Vienas sakinys – viena mintis"}\nPaskutinė eilutė:\n{"santrauka":"2 sakiniai: kas ${dat} svarbiausia ir kodėl","klausimas":"vienas klausimas vadovui"}\nsvarba: 3 – labai svarbu, 2 – svarbu, 1 – verta stebėti.`;
+  let done=false,me=null;
+  try{
+    await lines(s,prompt,FAST(ac.signal,again),o=>{
+      const isS=byId[o?.id];if(!isS&&!str(o?.santrauka))return;
+      if(!me){me=P={...f,res:{santrauka:"",signalai:[],klausimas:""}};M=[];sel=isS?o.id:sel;renderChat()}
+      if(isS){if(me.res.signalai.some(x=>x.id===o.id))return;me.res.signalai.push({id:o.id,svarba:Math.max(1,Math.min(3,+o.svarba||2)),kodel:str(o.kodel)})}
+      else{me.res.santrauka=str(o.santrauka);me.res.klausimas=str(o.klausimas)}
+      renderMine();draw();card();
+      if(me.res.signalai.length===1&&isS)$("mano").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    });
+    if(!me?.res.signalai.length)throw{code:"empty"};
+    M=me.res.santrauka?[{role:"assistant",content:`${me.res.santrauka}\n\n${me.res.klausimas}`}]:[];
+    done=true;again=false;$("pmsg").textContent=t("Jūsų signalai atrinkti. Radare matote tik juos.");
+  }catch(err){again=true;if(err?.name!=="AbortError")$("pmsg").textContent=err?.code==="empty"?t("Agentas nerado tinkamų signalų. Pabandykite kitaip aprašyti savo įmonę."):errText(err)}
+  finally{busy=null;$("pgo").disabled=false;$("pmsg").hidden=false;ring.stop(done);renderMine();renderChat();save()}
+  if(done){ /* kalba taisoma jau parodžius rezultatą */
+    const first=M[0],r=await polish(s,me.res);
+    if(P===me){me.res=r;if(first&&M[0]===first){first.content=`${r.santrauka}\n\n${r.klausimas}`;bubbleAt(0)}renderMine();save()}
+  }
+});
+let again=false;
+function renderMine(){
+  renderSc();const on=!!P?.res;$("mano").hidden=!on;$("navme").hidden=!on;if(!on)return;
+  $("mfor").textContent=label(P);
+  $("msum").innerHTML=P.res.santrauka?esc(P.res.santrauka):busy?WAIT(t("Dar renkame signalus…")):"";
+  const card1=x=>{const d=byId[x.id];return `<div class="mi s${x.svarba}"><p class="meta" style="margin:0 0 4px">${esc(t(["","Verta stebėti","Svarbu","Labai svarbu"][x.svarba]))} · ${esc(SL[d.s])}</p><button type="button" data-id="${esc(d.id)}">${esc(d.t)}</button><p>${esc(x.kodel)}</p></div>`};
+  $("mlist").innerHTML=H.map((h,hi)=>{const g=P.res.signalai.filter(x=>byId[x.id]?.h===hi).sort((a,b)=>b.svarba-a.svarba);return g.length?`<h3 class="hz">${esc(h)} <span>· ${g.length}</span></h3>${g.map(card1).join("")}`:""}).join("");
+}
+$("mreset").addEventListener("click",()=>{P=null;M=[];renderMine();draw();card();renderChat();save();$("pmsg").textContent=t("Rodomas bendrasis radaras. Galite pasirinkti kitą sektorių ar funkciją.")});
+
+/* ---------- scenarijai ---------- */
+const TY={augimas:{t:"Augimas",d:"dabartinės kryptys tęsiasi ir greitėja"},apribojimai:{t:"Apribojimai",d:"taisyklės, ištekliai ar vertybės nubrėžia ribas"},griutis:{t:"Griūtis",d:"nustoja veikti tai, kuo visi rėmėsi"},transformacija:{t:"Transformacija",d:"pasikeičia pats veiklos pagrindas"}};
+const YRS=[["2029","po 3 metų"],["2031","po 5 metų"],["2036","po 10 metų"]];
+const TEMOS_EN=["Customers and their needs","Operating model and revenue","People and skills","Technology and data","Partners and suppliers","Risk and resilience"];
+const TEMOS_LT=["Klientai ir jų poreikiai","Veiklos modelis ir pajamos","Žmonės ir gebėjimai","Technologijos ir duomenys","Partneriai ir tiekėjai","Rizika ir atsparumas"];
+let TEMOS=TEMOS_LT;
+let tema=0;
+const str=v=>typeof v==="string"?v.trim():"";
+const ids=v=>(Array.isArray(v)?v:[]).map(i=>String(i).replace(/[\[\]]/g,"")).filter(i=>byId[i]);
+/* Iš redaktoriaus grąžinto JSON imami tik tekstai: struktūra, tipai ir signalų id lieka tie patys. */
+const KEEP=new Set(["tipas","scenarijai_kur","tema","id","svarba"]);
+function mergeTxt(o,e){
+  if(typeof o==="string")return typeof e==="string"&&e.trim().length>o.length*.5?e.trim():o;
+  if(Array.isArray(o))return Array.isArray(e)&&e.length===o.length?o.map((x,i)=>mergeTxt(x,e[i])):o;
+  if(o&&typeof o==="object")return Object.fromEntries(Object.entries(o).map(([k,v])=>[k,KEEP.has(k)||(k==="signalai"&&typeof v[0]==="string")?v:mergeTxt(v,e?.[k])]));
+  return o;
+}
+async function polish(s,o){
+  if(en())return o;
+  try{return mergeTxt(o,await s.json(`${EDIT()}\n\nŽemiau pateiktas JSON. Pataisyk lietuvių kalbą tik tekstinėse reikšmėse. Raktų, struktūros, elementų skaičiaus ir laukų id, svarba, tipas, tema, signalai, scenarijai_kur nekeisk. Grąžink tik tą patį JSON.\n\n${JSON.stringify(o)}`,FAST(new AbortController().signal)))}
+  catch(e){return o}
+}
+const base=y=>`VADOVAS\n${who(P)}\n\n${RULES()}`;
+function scPrompt(y,types){
+  const my=mine(),n=+y-2026,nm=types.map(k=>TY[k].t).join(" ir ");
+  if(en())return `You write future scenarios for executives.\n\nMETHOD (in Lithuanian; your answer must be in English)\n${SECT("## Scenarijai")}\n\n${base(y)}\n\nSIGNALS PICKED FOR THE EXECUTIVE\n\n${D.filter(d=>my[d.id]).map(full1).join("\n\n")}\n\nOTHER SIGNALS\n${D.filter(d=>!my[d.id]).map(title1).join("\n")}\n\nTASK\nWrite scenarios for the future of this executive's ${P.fun?"function":"sector"}${P.fun&&P.sek?" within their sector":""} in ${y} (${n} years from now): ${types.map(k=>t(TY[k].t)).join(" and ")}. A colleague is writing the other scenarios at the same time, so stay strictly within the logic of your own type. Base them on the picked signals and add others if needed. Not every scenario has to be about artificial intelligence. Write in the present tense, as if ${y} has already come. Do not put signal ids in the texts; list them only in the "signalai" field.\n\nANSWER\n${JLT()}\nKeep the keys exactly as shown; write all values in English:\n{"tipas":"${types[0]}","pavadinimas":"memorable, up to 6 words","esme":"one sentence: what makes this future different","pasakojimas":"60–80 words: how work is done, who wins, who loses, what new tension appears","diena":"1–2 sentences: a concrete moment in the day of a customer or employee","zenklai":["a sign we would see within the next 12 months","a second sign"],"signalai":["g1","j3","c2"]}\nThe "tipas" field must be exactly: ${types.join(", ")} – one object each, in this order.`;
+  return `Tu kuri ateities scenarijus vadovams.\n\n${SECT("## Scenarijai")}\n\n${base(y)}\n\nVADOVUI ATRINKTI SIGNALAI\n\n${D.filter(d=>my[d.id]).map(full1).join("\n\n")}\n\nKITI SIGNALAI\n${D.filter(d=>!my[d.id]).map(title1).join("\n")}\n\nUŽDUOTIS\nParašyk šio vadovo ${P.fun?"funkcijos":"sektoriaus"}${P.fun&&P.sek?" jo sektoriuje":""} ateities scenarijus ${y} metams (po ${n} metų): ${nm}. Kitus scenarijus tuo pat metu rašo kolega, todėl laikykis būtent savo tipo logikos ir neperženk į kitų teritoriją. Remkis vadovui atrinktais signalais, prireikus pridėk kitų. Ne kiekvienas scenarijus turi būti apie dirbtinį intelektą. Rašyk esamuoju laiku, tarsi ${y} metai jau atėjo. Tekstuose signalų žymenų nerašyk, juos nurodyk tik lauke „signalai“.\n\nATSAKYMAS\n${JL}\n{"tipas":"${types[0]}","pavadinimas":"įsimenamas, iki 6 žodžių","esme":"vienas sakinys: kuo ši ateitis kitokia","pasakojimas":"60–80 žodžių: kaip dirbama, kas laimi, kas pralaimi, kokia nauja įtampa","diena":"1–2 sakiniai: konkretus kliento ar darbuotojo dienos epizodas","zenklai":["ženklas, kurį pamatytume per artimiausius 12 mėnesių","antras ženklas"],"signalai":["g1","j3","c2"]}\nLaukas „tipas“ tiksliai: ${types.join(", ")} – po vieną objektą, šia tvarka.`;
+}
+const ctx4=(y,sc)=>`${base(y)}\n\nKETURI ${y} METŲ SCENARIJAI\n${sc.map(x=>`${x.tipas}: ${x.pavadinimas}. ${x.esme} ${x.pasakojimas}`).join("\n\n")}`;
+const ogPrompt=(y,sc)=>en()?`${ctx4(y,sc)}\n\nTASK\nLook at all four scenarios together. Name 3 opportunities and 3 threats that run across them. Give priority to those that recur in several. Each must be specific to this executive and not fit just any company. Do not propose decisions: the executive will make them.\n\nANSWER\n${JLT()}\nKeep the keys exactly as shown; write the texts in English:\n{"rusis":"galimybe","t":"headline, up to 8 words","kodel":"one sentence","scenarijai_kur":["augimas","transformacija"]}\n"rusis" is galimybe (opportunity) or gresme (threat). "scenarijai_kur" may contain only: ${Object.keys(TY).join(", ")}.`:`${ctx4(y,sc)}\n\nUŽDUOTIS\nPažvelk į visus keturis scenarijus kartu. Įvardyk 3 galimybes ir 3 grėsmes, kurios matomos per visus scenarijus. Pirmenybę teik toms, kurios kartojasi keliuose. Kiekviena turi būti konkreti šiam vadovui ir netikti bet kuriai įmonei. Sprendimų nesiūlyk: juos priims vadovas.\n\nATSAKYMAS\n${JL}\n{"rusis":"galimybe","t":"antraštė, iki 8 žodžių","kodel":"vienas sakinys","scenarijai_kur":["augimas","transformacija"]}\nLaukas „rusis“: galimybe arba gresme. Lauke „scenarijai_kur“ tik: ${Object.keys(TY).join(", ")}.`;
+const qPrompt=(y,sc)=>en()?`${ctx4(y,sc)}\n\nTASK\nFor each topic, write 3 strategic questions the executive should ask themselves and their team. The questions are open, short (up to 16 words), tied to the scenarios, and do not contain the answer.\nTopics: ${TEMOS.join("; ")}.\n\nANSWER\n${JLT()}\n{"tema":"${TEMOS[0]}","klausimai":["","",""]}`:`${ctx4(y,sc)}\n\nUŽDUOTIS\nKiekvienai temai suformuluok po 3 strateginius klausimus, kuriuos vadovas turėtų užduoti sau ir komandai. Klausimai atviri, trumpi (iki 16 žodžių), susiję su scenarijais ir neturi savyje atsakymo.\nTemos: ${TEMOS.join("; ")}.\n\nATSAKYMAS\n${JL}\n{"tema":"${TEMOS[0]}","klausimai":["","",""]}`;
+const okSc=x=>TY[x?.tipas]&&str(x.pasakojimas)?{tipas:x.tipas,pavadinimas:str(x.pavadinimas)||TY[x.tipas].t,esme:str(x.esme),pasakojimas:str(x.pasakojimas),diena:str(x.diena),zenklai:(Array.isArray(x.zenklai)?x.zenklai:[]).map(str).filter(Boolean).slice(0,3),signalai:ids(x.signalai)}:null;
+const whole=c=>c?.scenarijai?.length===4&&c.galimybes?.length&&c.gresmes?.length&&c.klausimai?.length;
+let sfail=false;
+async function makeSc(y){
+  if(!busy&&!P?.res){$("pmsg").textContent=en()?"Choose your sector or function and press “Show my signals”. Then you can create scenarios.":"Pasirinkite sektorių arba funkciją ir paspauskite „Rodyti mano signalus“. Tada galėsite kurti scenarijus.";$("pf").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});$("sek").focus({preventScroll:true});return}
+  if(busy||!P?.res)return;
+  P.sc??={};P.yr=y;$("smsg").textContent="";
+  if(whole(P.sc[y])){tema=0;renderSc();renderChat();save();return}
+  const s=await getSample();
+  if(!s){$("smsg").textContent=t("Scenarijus galima kurti, kai šį puslapį atidarote prisijungę prie Claude.");renderSc();return}
+  if(busy)return;
+  const me=P,c=me.sc[y]??={scenarijai:[]},ac=busy=new AbortController(),opt=FAST(ac.signal,sfail),fresh=!c.scenarijai.length;let ok=false;
+  $("pgo").disabled=$("send").disabled=true;renderSc();renderChat();sring.start(t("Kuriame keturis scenarijus"));
+  try{
+    const has=k=>c.scenarijai.some(x=>x.tipas===k),order=Object.keys(TY);
+    /* Du agentai rašo po du scenarijus vienu metu, kiekvienas parodomas iškart, kai baigtas. */
+    await Promise.all([["augimas","griutis"],["apribojimai","transformacija"]].map(p=>p.filter(k=>!has(k))).filter(p=>p.length).map(p=>lines(s,scPrompt(y,p),opt,o=>{
+      const x=okSc(o);if(!x||!p.includes(x.tipas)||has(x.tipas))return;
+      c.scenarijai=[...c.scenarijai,x].sort((a,b)=>order.indexOf(a.tipas)-order.indexOf(b.tipas));renderSc()})));
+    if(c.scenarijai.length<4)throw{code:"bad"};
+    save();sring.title(t("Ieškome bendrų galimybių ir grėsmių"));
+    const og={galimybe:[],gresme:[]},q=[];
+    await Promise.all([
+      c.gresmes?.length?0:lines(s,ogPrompt(y,c.scenarijai),opt,o=>{if(og[o?.rusis]&&str(o.t)&&og[o.rusis].length<4)og[o.rusis].push({t:str(o.t),kodel:str(o.kodel),scenarijai_kur:(Array.isArray(o.scenarijai_kur)?o.scenarijai_kur:[]).filter(k=>TY[k])})}).then(()=>{if(!og.galimybe.length||!og.gresme.length)throw{code:"bad"};c.galimybes=og.galimybe;c.gresmes=og.gresme;renderSc()}),
+      c.klausimai?.length?0:lines(s,qPrompt(y,c.scenarijai),opt,o=>{const k=(Array.isArray(o?.klausimai)?o.klausimai:[]).map(str).filter(Boolean).slice(0,4);if(TEMOS.includes(o?.tema)&&k.length&&!q.some(x=>x.tema===o.tema))q.push({tema:o.tema,klausimai:k})}).then(()=>{if(!q.length)throw{code:"bad"};c.klausimai=TEMOS.map(t=>q.find(x=>x.tema===t)).filter(Boolean);tema=0;renderChat()})]);
+    ok=true;sfail=false;
+  }catch(err){sfail=true;ac.abort();$("smsg").textContent=(err?.code==="bad"?t("Agentas pateikė neišsamų atsakymą."):errText(err).replace(/ (Pabandykite dar kartą|Please try again)\.$/,""))+t(" Dar kartą paspauskite metus, kad pabandytumėte iš naujo.")}
+  finally{busy=null;$("pgo").disabled=$("send").disabled=false;sring.stop(ok&&fresh);renderSc();renderChat();save()}
+  if(ok){ /* kalba taisoma jau parodžius rezultatą */
+    const put=r=>{Object.assign(c,r);if(P===me){if(P.yr===y){renderSc();renderTree()}save()}};
+    polish(s,{scenarijai:c.scenarijai}).then(put);polish(s,{galimybes:c.galimybes,gresmes:c.gresmes,klausimai:c.klausimai}).then(put);
+  }
+}
+function renderSc(){
+  const on=!!P?.res,c=cur();$("scenarijai").hidden=false;if(!on){$("sfor").textContent=en()?"First choose your sector or function above, then choose a year here":"Pirmiausia viršuje pasirinkite sektorių arba funkciją, tada čia – metus";$("yrs").innerHTML=YRS.map(([y,lb])=>`<button type="button" data-y="${y}" aria-pressed="false">${y}<small>${t(lb)}</small></button>`).join("");$("scs").innerHTML="";$("smsg").textContent="";$("og").hidden=true;$("qbox").hidden=true;return}
+  $("sfor").textContent=label(P);
+  $("yrs").innerHTML=YRS.map(([y,lb])=>`<button type="button" data-y="${y}" aria-pressed="${P.yr===y}"${busy?" disabled":""}>${y}<small>${t(lb)}</small></button>`).join("");
+  const open=new Set([...document.querySelectorAll("#scs details[open]")].map(d=>d.dataset.k)),wait=c&&busy&&c.scenarijai.length<4;
+  $("scs").innerHTML=c?Object.keys(TY).map(k=>c.scenarijai.find(x=>x.tipas===k)||(wait?{tipas:k,w:1}:null)).filter(Boolean).map(x=>x.w?`<article class="sc"><p class="ty"><b>${t(TY[x.tipas].t)}</b> – ${t(TY[x.tipas].d)}</p>${WAIT(t("Rašome…"))}</article>`:`<article class="sc"><p class="ty"><b>${t(TY[x.tipas].t)}</b> – ${t(TY[x.tipas].d)}</p><h3>${esc(x.pavadinimas)}</h3>${x.esme?`<p class="es">${esc(x.esme)}</p>`:""}<p>${esc(x.pasakojimas)}</p>${x.diena?`<div><h4>${en()?`One day in ${P.yr}`:`Viena diena ${P.yr} metais`}</h4><p>${esc(x.diena)}</p></div>`:""}${x.zenklai.length?`<div><h4>${t("Iš ko matytume, kad einame šia linkme")}</h4><ul>${x.zenklai.map(z=>`<li>${esc(z)}</li>`).join("")}</ul></div>`:""}${x.signalai.length?`<details data-k="${x.tipas}"${open.has(x.tipas)?" open":""}><summary>${t("Kokiais signalais remiasi")} (${x.signalai.length})</summary><div class="chips">${x.signalai.map(i=>`<button class="chip" type="button" data-id="${esc(i)}">${esc(byId[i].t)}</button>`).join("")}</div></details>`:""}</article>`).join(""):"";
+  const col=(h,l)=>`<div><h3 style="margin-bottom:14px">${h}</h3><ul>${l.map(g=>`<li><b>${esc(g.t)}</b><p>${esc(g.kodel)}</p>${g.scenarijai_kur.length?`<p class="in">${t("Matyti scenarijuose")}: ${g.scenarijai_kur.map(k=>t(TY[k].t).toLowerCase()).join(", ")}</p>`:""}</li>`).join("")}</ul></div>`;
+  $("og").hidden=!c?.galimybes;$("og").innerHTML=c?.galimybes?col(t("Bendros galimybės"),c.galimybes)+col(t("Bendros grėsmės"),c.gresmes):"";
+}
+function renderTree(){
+  const q0=cur()?.klausimai,q=q0?.length?q0:null;$("qbox").hidden=!q;
+  $("ah").textContent=t(q?"Strateginiai klausimai":"Kalbėkitės su radaro agentu");
+  $("cql").textContent=t(q?"Arba parašykite savo klausimą":"Jūsų klausimas");
+  $("alead").textContent=en()?"Choose a topic and discuss the questions with your team. The scenarios show how the answers could differ.":"Pasirinkite temą ir aptarkite klausimus su komanda. Scenarijai rodo, kuo atsakymai galėtų skirtis.";
+  if(!q)return;if(!q[tema])tema=0;
+  $("tree").innerHTML=`<div class="tm" role="group" aria-label="${t("Temos")}">${q.map((x,i)=>`<button type="button" data-t="${i}" aria-pressed="${i===tema}">${esc(x.tema)}</button>`).join("")}</div><div class="qs">${q[tema].klausimai.map(k=>`<p>${esc(k)}</p>`).join("")}</div>`;
+}
+$("yrs").addEventListener("click",e=>{const b=e.target.closest("button[data-y]");if(b&&!b.disabled)makeSc(b.dataset.y)});
+$("tree").addEventListener("click",e=>{const t=e.target.closest("button[data-t]");if(t){tema=+t.dataset.t;renderTree();$("tree").querySelector(`[data-t="${tema}"]`)?.focus();return}
+  const b=e.target.closest("button[data-q]");if(b&&!busy){ask(b.dataset.q);setTimeout(()=>$("chat").lastElementChild?.previousElementSibling?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),60)}});
+
+/* ---------- pokalbis ---------- */
+function fmt(t){
+  let h=esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\[([a-z]\d{1,3})\]/g,(m,id)=>byId[id]?`<button type="button" class="ref" data-id="${id}" title="${esc(byId[id].t)}">${id}</button>`:m);
+  return h.split(/\n{2,}/).map(p=>`<p>${p.replace(/^[-*] /gm,"• ").replace(/\n/g,"<br>")}</p>`).join("");
+}
+function bubble(m){return `<div class="msg ${m.role}">${m.role==="user"?`<p>${esc(m.content).replace(/\n/g,"<br>")}</p>`:fmt(m.content||"…")}${m.sources?.length?`<div class="srcs">${t("Šaltiniai iš interneto")}: ${m.sources.filter(s=>/^https:\/\//.test(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join(" · ")}</div>`:""}</div>`}
+function renderChat(){
+  $("chat").innerHTML=M.map(bubble).join("");renderTree();
+  const st=P?["Kas mano darbe pasikeis iki 2036 metų?","Ko turėčiau paklausti savo valdybos?","Kuris pokytis man kelia didžiausią riziką?","Kokius tris sprendimus verta priimti jau šiais metais?"]:["Kurie trys pokyčiai labiausiai paveiks mano sektorių ar funkciją?","Ko turėčiau paklausti savo valdybos?","Kurie signalai prieštarauja vienas kitam?","Kokie nauji verslo modeliai atsiranda skirtinguose žemynuose?"];
+  $("starters").innerHTML=cur()?.klausimai?.length||M.filter(m=>m.role==="user").length?"":st.map(t).map(q=>`<button class="chip" type="button" data-q="${esc(q)}">${esc(q)}</button>`).join("");
+}
+function apiMsgs(){
+  const out=[{role:"user",content:preamble()},{role:"assistant",content:en()?"Understood. I will follow the instructions, rely on the library and answer in English.":"Supratau. Laikysiuosi instrukcijų ir remsiuosi biblioteka."}];
+  M.forEach(m=>{const last=out[out.length-1];if(last.role===m.role)last.content+="\n\n"+m.content;else out.push({role:m.role,content:m.content})});
+  return out;
+}
+const WAIT=t=>`<p class="wait">${t}</p>`;
+const bubbleAt=i=>{const n=$("chat").children[i];if(n&&M[i])n.outerHTML=bubble(M[i])};
+async function ask(q){
+  if(busy||!q.trim()||!D)return;
+  const s=await getSample();
+  if(!s){$("nochat").hidden=false;return}
+  if(busy)return;
+  M.push({role:"user",content:q.trim()});const a={role:"assistant",content:""};M.push(a);const at=M.length-1;let ok=false;
+  $("cq").value="";renderChat();save();
+  const show=h=>{const n=$("chat").children[at];if(n)n.innerHTML=h};show(WAIT(t("Agentas galvoja…")));
+  busy=new AbortController();$("send").disabled=$("pgo").disabled=true;$("stop").hidden=false;renderSc();
+  const web=$("web").checked&&!$("webl").hidden;
+  try{
+    const r=await s(apiMsgs().slice(0,-1),{modelTier:"default",effort:"low",cache:false,signal:busy.signal,webSearch:web||undefined,onText:({text})=>{a.content=text;show(text?fmt(text):WAIT(t("Agentas galvoja…")))}});
+    a.content=r.text||a.content;ok=!!a.content&&!r.truncated;
+    if(r.sources?.length)a.sources=r.sources.map(x=>({url:String(x.url||""),title:String(x.title||"")}));
+    if(r.truncated)a.content+="\n\n"+t("(Atsakymas nutrūko. Paprašykite tęsti.)");
+  }catch(err){if(err?.name==="AbortError"||busy?.signal.aborted)a.content=(a.content||"")+"\n\n"+t("(Sustabdyta.)");else a.content=(err?.text?err.text+"\n\n":"")+errText(err)}
+  finally{busy=null;$("send").disabled=$("pgo").disabled=false;$("stop").hidden=true;renderChat();renderSc();save()}
+  if(ok&&!en())try{ /* kalba taisoma jau parodžius atsakymą */
+    const o=a.content,e=await s(`${EDIT()}\n\nGrąžink tik pataisytą tekstą, be jokių paaiškinimų.\n\nTEKSTAS:\n${o}`,{modelTier:"default",effort:"low",cache:false}),t=(e?.text||"").trim();
+    if(t&&!e.truncated&&t.length>o.length*.6&&M[at]===a){a.content=t;bubbleAt(at);save()}
+  }catch(e){}
+}
+$("cf").addEventListener("submit",e=>{e.preventDefault();ask($("cq").value)});
+$("cq").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){e.preventDefault();ask($("cq").value)}});
+$("stop").addEventListener("click",()=>busy?.abort());
+/* Po pokalbiu esantys skyriai paslėpti: atsiveria tik paspaudus mygtuką, po vieną. */
+const navB=k=>document.querySelector(`nav button[data-open="${k}"]`);
+function show(k){
+  for(const x of["signalai","saltiniai"]){const on=x===k;$(x).hidden=!on;navB(x).setAttribute("aria-expanded",on)}
+  if(k)$(k).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+document.body.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]");if(o){show($(o.dataset.open).hidden?o.dataset.open:"");return}
+  const c=e.target.closest("[data-close]");if(c){show("");navB(c.dataset.close).focus()}
+});
+$("clear").addEventListener("click",()=>{if(busy)return;M=P?.res?[{role:"assistant",content:`${P.res.santrauka}\n\n${P.res.klausimas}`}]:[];renderChat();save()});
+$("starters").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(b)ask(b.dataset.q)});
+for(const id of["sekx","funx","inf","cq","web"])$(id).addEventListener("input",save);
+for(const k of["sek","fun"])$(k).addEventListener("change",()=>{const o=$(k).value===OTHER;$(k+"x").hidden=!o;if(o)$(k+"x").focus();$("sek").removeAttribute("aria-invalid");save()});
+
+/* ---------- bendri įvykiai ---------- */
+$("radar").addEventListener("click",e=>{const l=e.target.closest(".lab");if(l){area(filt===+l.dataset.s?-1:+l.dataset.s);return}const g=e.target.closest(".dot");if(g)pick(g.dataset.id)});
+$("card").addEventListener("click",e=>{if(e.target.closest("#allareas"))area(-1)});
+$("radar").addEventListener("keydown",e=>{const l=e.target.closest(".lab");if(l&&(e.key==="Enter"||e.key===" ")){e.preventDefault();const k=+l.dataset.s;area(filt===k?-1:k);requestAnimationFrame(()=>document.querySelector(`.lab[data-s="${k}"]`)?.focus());return}const g=e.target.closest(".dot");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();const id=g.dataset.id;pick(id);requestAnimationFrame(()=>document.querySelector(`.dot[data-id="${id}"]`)?.focus())}});
+document.body.addEventListener("click",e=>{const b=e.target.closest(".chip[data-id],#list button[data-id],#rep button[data-id],.mi button[data-id],.msg .ref");if(b)pick(b.dataset.id,true)});
+$("filt").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;area(+b.dataset.f)});
+$("kfilt").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b||b.disabled)return;typ=+b.dataset.k;list()});
+$("rfilt").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b||b.disabled)return;reg=b.dataset.r;list()});
+addEventListener("claude:export",e=>{if(D)e.detail.setRows("#list",D.map(d=>({[t("Signalas")]:d.t,[t("Sritis")]:S[d.s],[t("Tipas")]:B.tipai?.[d.k]||"",[t("Regionas")]:(d.r||[]).join(", "),[t("Horizontas")]:H[d.h],[t("Stiprumas")]:ST[d.st],[t("Kas vyksta")]:d.w,[t("Kodėl svarbu")]:d.so,[t("Kodėl svarbu jums")]:mine()?.[d.id]?.kodel||"",[t("Šaltiniai")]:d.src.map(r=>src[r]?(src[r].leidejas+": "+src[r].pav+(src[r].url?" "+src[r].url:"")):r).join("; "),[t("Pastaba")]:d.q,[t("Pridėta")]:d.prideta})))});
+const ro=new ResizeObserver(()=>draw());ro.observe($("radar"));
+
+/* ---------- kalbos keitimas ---------- */
+let B0,X=null;
+async function loadEN(){if(X)return true;try{const r=await fetch("signalai.en.json");if(!r.ok)throw 0;X=await r.json();return true}catch(e){LANG="lt";return false}}
+function localize(){
+  const e=en()&&X;
+  B=e?{...B0,...X.sarasai,signalai:B0.signalai.map(d=>({...d,...(X.signalai[d.id]||{}),r:(d.r||[]).map(r=>X.sarasai.regionai[B0.regionai.indexOf(r)]||r)})),saltiniai:B0.saltiniai.map(s=>({...s,...(X.saltiniai[s.id]||{}),leidejas:X.leidejai[s.leidejas]||s.leidejas}))}:B0;
+  document.title=e?"Future Signals Radar | Future Leadership":"Ateities signalų radaras | Future Leadership";document.body.style.visibility="visible";
+  S=B.sritys;SL=B.sritys_trumpai||S;H=B.horizontai;D=B.signalai;ST=ST0.map(t);TEMOS=en()?TEMOS_EN:TEMOS_LT;
+  byId=Object.fromEntries(D.map(d=>[d.id,d]));src=Object.fromEntries(B.saltiniai.map(s=>[s.id,s]));
+  document.documentElement.lang=LANG;statics();
+  $("lang").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
+}
+function heads(){
+  const n=D.length;
+  $("kick").textContent=en()?`Future Signals Radar · STEEP · updated ${ltDate(B.atnaujinta)}`:`Ateities signalų radaras · STEEP · atnaujinta ${ltDate(B.atnaujinta)}`;
+  $("lead").textContent=en()?"Choose your sector or function. You will see the changes that will affect you most: in society, technology, the economy, the environment and politics.":"Pasirinkite savo sektorių arba funkciją. Pamatysite pokyčius, kurie jus paveiks labiausiai: visuomenėje, technologijose, ekonomikoje, aplinkoje ir politikoje.";
+  $("sigh").textContent=t("Visi signalai");
+}
+/* Sektorius ir funkcija išlieka tie patys, tik kita kalba. */
+const mapForm=f=>{const m=(v,a,b)=>{const i=a.indexOf(v);return i<0?v||"":b[i]},[s1,s2,f1,f2]=en()?[SEK_LT,SEK_EN,FUN_LT,FUN_EN]:[SEK_EN,SEK_LT,FUN_EN,FUN_LT];return{...f,sek:m(f.sek,s1,s2),fun:m(f.fun,f1,f2)}};
+$("lang").addEventListener("click",async e=>{
+  const l=e.target.closest("button[data-lang]")?.dataset.lang;if(!l||l===LANG||busy||!B0)return;
+  const from=LANG,f=form();LANG=l;if(l==="en"&&!await loadEN()){localize();return}
+  KEPT[from]={P,M};const k=KEPT[l]||{};P=k.P||null;M=k.M||[];reg="";tema=0;
+  localize();fillAll();const g=mapForm(f);setVal("sek",g.sek,SEK);setVal("fun",g.fun,FUN);
+  $("pmsg").textContent=t("Gausite 16–20 jums svarbiausių signalų ir paaiškinimą, kodėl jie svarbūs.");$("smsg").textContent="";
+  heads();draw();filt<0?card():area(filt);list();sources();renderMine();renderChat();
+  try{localStorage.setItem("flr-lang",l)}catch(e){}save();
+});
+
+function start(data){
+  Promise.all([fetch("biblioteka.json").then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("agentas.md").then(r=>r.ok?r.text():"").catch(()=>"")]).then(async([b,ag])=>{
+    B0=b;AG=ag;const L0=data?.lang||LANG;LANG=L0==="en"?"en":"lt";if(en())await loadEN();localize();fillAll();
+    let saved={};try{saved=JSON.parse(localStorage.getItem("flr-me")||"{}");const v=localStorage.getItem("flr-sel");if(v&&byId[v])sel=v}catch(e){}
+    const st=data&&Object.keys(data).length?data:saved;Object.assign(KEPT,st.kept||{});if((st.lang||"lt")!==LANG){KEPT[st.lang||"lt"]={P:st.P,M:st.M};const k=KEPT[LANG]||{};st.P=k.P;st.M=k.M;st.form=mapForm(st.form||{})}
+    if(st.P?.res)P=old(st.P);if(Array.isArray(st.M))M=st.M.filter(m=>m&&(m.role==="user"||m.role==="assistant")&&m.content);
+    const f0=st.form||old({ind:st.ind,mode:st.mode});setVal("sek",f0.sek,SEK);setVal("fun",f0.fun,FUN);if(st.cq)$("cq").value=st.cq;if(st.web)$("web").checked=true;if(st.sel&&byId[st.sel])sel=st.sel;
+    heads();
+    draw();card();list();sources();renderMine();renderChat();
+  }).catch(()=>{document.body.style.visibility="visible";$("err").style.display="block"});
+  getSample().then(s=>{if(!s){$("nochat").hidden=false;return}s.limits?.().then(l=>{if(l?.webSearch)$("webl").hidden=false}).catch(()=>{})});
+}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
